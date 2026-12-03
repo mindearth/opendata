@@ -24,6 +24,12 @@
       "title": "World Settlement Footprint (WSF) Tracker"
     },
     {
+      "rel": "child",
+      "href": "./collections/supr-ntl/collection.json",
+      "type": "application/json",
+      "title": "Super-Resolution Nighttime Lights (SupR-NTL)"
+    },
+    {
       "rel": "about",
       "href": "https://source.coop/mindearth",
       "type": "text/html",
