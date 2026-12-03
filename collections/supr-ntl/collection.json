@@ -26,7 +26,8 @@
     "cloud-native"
   ],
   "license": "CC-BY-4.0",
-  "sci:citation": "MindEarth (2026). World Super-Resolution Nighttime Lights (SUPR-NTL) (GeoZarr). Source Cooperative. https://source.coop/mindearth/supr-ntl/supr-ntl-world.zarr. Year(s) used: 2025.",
+  "sci:doi": "10.5281/zenodo.24776933",
+  "sci:citation": "MindEarth (2026). Super-Resolution Nighttime Lights (SupR-NTL) (GeoZarr). Zenodo. https://doi.org/10.5281/zenodo.24776933. Year(s) used: 2025.",
   "sci:publications": [
     {
       "doi": "10.1016/j.rse.2018.03.017",
@@ -223,6 +224,12 @@
       "href": "https://creativecommons.org/licenses/by/4.0/",
       "type": "text/html",
       "title": "Creative Commons Attribution 4.0 International"
+    },
+    {
+      "rel": "cite-as",
+      "href": "https://doi.org/10.5281/zenodo.24776933",
+      "type": "text/html",
+      "title": "Dataset DOI (Zenodo)"
     },
     {
       "rel": "about",
