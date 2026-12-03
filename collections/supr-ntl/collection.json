@@ -1,0 +1,259 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json",
+    "https://stac-extensions.github.io/datacube/v2.2.0/schema.json",
+    "https://stac-extensions.github.io/scientific/v1.0.0/schema.json",
+    "https://stac-extensions.github.io/alternate-assets/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/render/v2.1.0/schema.json"
+  ],
+  "id": "supr-ntl",
+  "title": "Super-Resolution Nighttime Lights (SupR-NTL)",
+  "description": "A global, cloud-native GeoZarr dataset of super-resolved VIIRS Day/Night Band (DNB) night-time lights on a regular 0.0012342° grid (~137 m at the equator), about 3.5 times finer than the ~500 m VIIRS grid. Produced by MindEarth with a generative adversarial network (GAN) that downscales the annual NASA Black Marble VIIRS night-light composite using Sentinel-2 daytime imagery as spatial guidance. Developed with funding from the European Space Agency (ESA) under the FutureEO Open Call for EO Innovation, in collaboration with Sustainable Energy for All (SEforALL). The `me-DNB` variable (float32, nW·cm⁻²·sr⁻¹) holds the downscaled radiance along a `time` dimension with one annual composite per step (first release: 2025, labelled `2025-01-01`; later years are appended along `time`). NaN = no data (open sea, Antarctica, no valid input), 0 = dark, values up to ~200 (input clipped at 200). VIIRS values ≤ 0.5 are set to 0 before downscaling, so faint diffuse light is absent; treat values below 5 nW·cm⁻²·sr⁻¹ with caution. Model-generated estimates, not direct observations. Published as a multiscale pyramid: group 0 is native resolution and must be used for analysis; groups 1–7 are overviews built with `max` aggregation, for browsing only.",
+  "keywords": [
+    "night-time lights",
+    "nighttime lights",
+    "VIIRS",
+    "Black Marble",
+    "super-resolution",
+    "downscaling",
+    "electrification",
+    "Sentinel-2",
+    "global",
+    "geozarr",
+    "zarr",
+    "cloud-native"
+  ],
+  "license": "CC-BY-4.0",
+  "sci:doi": "10.5281/zenodo.24776933",
+  "sci:citation": "MindEarth (2026). Super-Resolution Nighttime Lights (SupR-NTL) (GeoZarr). Zenodo. https://doi.org/10.5281/zenodo.24776933. Year(s) used: 2025.",
+  "sci:publications": [
+    {
+      "doi": "10.1016/j.rse.2018.03.017",
+      "citation": "Román, M. O., et al. (2018). NASA's Black Marble nighttime lights product suite. Remote Sensing of Environment, 210, 113–143."
+    }
+  ],
+  "providers": [
+    {
+      "name": "MindEarth",
+      "description": "Developer of the SupR-NTL model, production, conversion to GeoZarr and publication.",
+      "roles": ["producer", "processor", "licensor"],
+      "url": "https://mindearth.ai"
+    },
+    {
+      "name": "NASA Black Marble",
+      "description": "Producer of the input VIIRS DNB night-light data (VNP46A2).",
+      "roles": ["producer"],
+      "url": "https://blackmarble.gsfc.nasa.gov/"
+    },
+    {
+      "name": "European Space Agency (ESA) / Copernicus",
+      "description": "Producer of the Copernicus Sentinel-2 imagery used as spatial guidance. ESA also funded the methodology under the FutureEO Open Call for EO Innovation.",
+      "roles": ["producer"],
+      "url": "https://www.esa.int/"
+    },
+    {
+      "name": "Source Cooperative",
+      "roles": ["host"],
+      "url": "https://source.coop/mindearth/supr-ntl"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [[-179.99, -59.79, 180.0, 83.9314]]
+    },
+    "temporal": {
+      "interval": [["2025-01-01T00:00:00Z", "2025-12-31T23:59:59Z"]]
+    }
+  },
+  "summaries": {
+    "proj:code": ["EPSG:4326"],
+    "gsd": [137],
+    "platform": ["suomi-npp"],
+    "constellation": ["sentinel-2"],
+    "instruments": ["viirs", "msi"]
+  },
+  "cube:dimensions": {
+    "time": {
+      "type": "temporal",
+      "extent": ["2025-01-01T00:00:00Z", "2025-01-01T00:00:00Z"],
+      "values": ["2025-01-01T00:00:00Z"],
+      "description": "One step per annual composite, labelled with the first day of the year. New years are appended."
+    },
+    "x": {
+      "type": "spatial",
+      "axis": "x",
+      "extent": [-179.99, 180.0002218],
+      "step": 0.0012342,
+      "reference_system": 4326
+    },
+    "y": {
+      "type": "spatial",
+      "axis": "y",
+      "extent": [-59.79, 83.9313558],
+      "step": -0.0012342,
+      "reference_system": 4326
+    }
+  },
+  "cube:variables": {
+    "me-DNB": {
+      "type": "data",
+      "dimensions": ["time", "y", "x"],
+      "data_type": "float32",
+      "unit": "nW cm-2 sr-1",
+      "description": "Super-resolution night-time light radiance (NaN = no data, 0 = dark, saturates at ~200)."
+    }
+  },
+  "renders": {
+    "ntl": {
+      "title": "Night-time radiance (0–200), MindEarth amber ramp with transparent low end",
+      "assets": ["zarr"],
+      "rescale": [[0, 200]],
+      "colormap": {
+        "0": [31, 14, 4, 0], "1": [33, 15, 4, 7], "2": [36, 17, 4, 13], "3": [38, 18, 5, 20],
+        "4": [40, 19, 5, 27], "5": [43, 21, 5, 33], "6": [45, 22, 5, 40], "7": [47, 24, 6, 47],
+        "8": [50, 26, 6, 53], "9": [52, 27, 7, 60], "10": [55, 29, 7, 67], "11": [57, 30, 7, 73],
+        "12": [59, 32, 7, 80], "13": [61, 33, 8, 87], "14": [63, 35, 8, 93], "15": [65, 37, 8, 100],
+        "16": [67, 38, 9, 107], "17": [69, 40, 9, 113], "18": [71, 41, 9, 120], "19": [73, 43, 9, 127],
+        "20": [75, 44, 10, 133], "21": [78, 46, 10, 140], "22": [80, 47, 11, 147], "23": [82, 48, 11, 153],
+        "24": [84, 50, 11, 160], "25": [86, 51, 12, 167], "26": [88, 53, 12, 173], "27": [89, 54, 12, 180],
+        "28": [91, 55, 13, 187], "29": [92, 56, 13, 193], "30": [94, 57, 13, 200], "31": [96, 58, 14, 207],
+        "32": [97, 60, 14, 213], "33": [99, 61, 14, 220], "34": [100, 62, 15, 227], "35": [102, 63, 15, 233],
+        "36": [103, 64, 15, 240], "37": [105, 66, 16, 247], "38": [107, 67, 16, 253], "39": [108, 68, 16, 255],
+        "40": [109, 69, 17, 255], "41": [110, 69, 17, 255], "42": [112, 70, 17, 255], "43": [113, 71, 17, 255],
+        "44": [114, 72, 18, 255], "45": [115, 73, 18, 255], "46": [117, 74, 18, 255], "47": [118, 75, 19, 255],
+        "48": [119, 75, 19, 255], "49": [120, 76, 19, 255], "50": [122, 77, 20, 255], "51": [123, 78, 20, 255],
+        "52": [124, 79, 20, 255], "53": [125, 80, 21, 255], "54": [126, 80, 21, 255], "55": [127, 81, 21, 255],
+        "56": [128, 82, 22, 255], "57": [130, 83, 22, 255], "58": [131, 84, 22, 255], "59": [132, 85, 23, 255],
+        "60": [133, 85, 23, 255], "61": [134, 86, 23, 255], "62": [135, 87, 23, 255], "63": [136, 88, 24, 255],
+        "64": [137, 89, 24, 255], "65": [138, 90, 24, 255], "66": [139, 90, 25, 255], "67": [141, 91, 25, 255],
+        "68": [142, 92, 25, 255], "69": [143, 93, 26, 255], "70": [144, 94, 26, 255], "71": [145, 94, 26, 255],
+        "72": [146, 95, 27, 255], "73": [147, 96, 27, 255], "74": [148, 97, 27, 255], "75": [149, 98, 28, 255],
+        "76": [150, 99, 28, 255], "77": [152, 99, 28, 255], "78": [153, 100, 28, 255], "79": [154, 101, 28, 255],
+        "80": [155, 102, 29, 255], "81": [156, 103, 29, 255], "82": [157, 104, 29, 255], "83": [158, 105, 29, 255],
+        "84": [159, 105, 29, 255], "85": [160, 106, 30, 255], "86": [161, 107, 30, 255], "87": [162, 108, 30, 255],
+        "88": [163, 109, 30, 255], "89": [164, 110, 30, 255], "90": [165, 111, 31, 255], "91": [166, 112, 31, 255],
+        "92": [167, 112, 31, 255], "93": [168, 113, 31, 255], "94": [169, 114, 31, 255], "95": [170, 115, 32, 255],
+        "96": [171, 116, 32, 255], "97": [172, 117, 32, 255], "98": [173, 118, 32, 255], "99": [174, 118, 32, 255],
+        "100": [175, 119, 33, 255], "101": [176, 120, 33, 255], "102": [177, 121, 33, 255], "103": [178, 122, 33, 255],
+        "104": [179, 123, 34, 255], "105": [180, 123, 34, 255], "106": [181, 124, 35, 255], "107": [182, 125, 35, 255],
+        "108": [183, 126, 35, 255], "109": [184, 127, 36, 255], "110": [185, 128, 36, 255], "111": [185, 128, 37, 255],
+        "112": [186, 129, 37, 255], "113": [187, 130, 37, 255], "114": [188, 131, 38, 255], "115": [189, 132, 38, 255],
+        "116": [190, 133, 38, 255], "117": [191, 133, 39, 255], "118": [192, 134, 39, 255], "119": [193, 135, 40, 255],
+        "120": [194, 136, 40, 255], "121": [195, 137, 40, 255], "122": [196, 137, 41, 255], "123": [197, 138, 41, 255],
+        "124": [198, 139, 42, 255], "125": [199, 140, 42, 255], "126": [200, 141, 42, 255], "127": [201, 142, 43, 255],
+        "128": [201, 142, 43, 255], "129": [202, 143, 44, 255], "130": [203, 144, 44, 255], "131": [204, 145, 45, 255],
+        "132": [205, 146, 45, 255], "133": [205, 147, 46, 255], "134": [206, 147, 46, 255], "135": [207, 148, 47, 255],
+        "136": [208, 149, 47, 255], "137": [208, 150, 48, 255], "138": [209, 151, 48, 255], "139": [210, 151, 49, 255],
+        "140": [211, 152, 49, 255], "141": [212, 153, 50, 255], "142": [212, 154, 50, 255], "143": [213, 155, 51, 255],
+        "144": [214, 156, 51, 255], "145": [215, 156, 52, 255], "146": [216, 157, 52, 255], "147": [216, 158, 53, 255],
+        "148": [217, 159, 53, 255], "149": [218, 160, 54, 255], "150": [219, 161, 54, 255], "151": [219, 161, 55, 255],
+        "152": [220, 162, 55, 255], "153": [221, 163, 56, 255], "154": [222, 164, 57, 255], "155": [222, 164, 57, 255],
+        "156": [223, 165, 58, 255], "157": [223, 166, 59, 255], "158": [224, 167, 59, 255], "159": [224, 167, 60, 255],
+        "160": [225, 168, 60, 255], "161": [225, 169, 61, 255], "162": [226, 169, 62, 255], "163": [226, 170, 62, 255],
+        "164": [227, 171, 63, 255], "165": [227, 171, 64, 255], "166": [228, 172, 64, 255], "167": [228, 173, 65, 255],
+        "168": [229, 174, 65, 255], "169": [229, 174, 66, 255], "170": [230, 175, 67, 255], "171": [230, 176, 67, 255],
+        "172": [231, 176, 68, 255], "173": [231, 177, 69, 255], "174": [232, 178, 69, 255], "175": [232, 179, 70, 255],
+        "176": [233, 179, 70, 255], "177": [233, 180, 71, 255], "178": [234, 181, 72, 255], "179": [234, 181, 72, 255],
+        "180": [234, 182, 73, 255], "181": [235, 183, 74, 255], "182": [235, 183, 74, 255], "183": [235, 184, 75, 255],
+        "184": [236, 184, 75, 255], "185": [236, 185, 76, 255], "186": [236, 186, 77, 255], "187": [237, 186, 77, 255],
+        "188": [237, 187, 78, 255], "189": [237, 188, 79, 255], "190": [238, 188, 79, 255], "191": [238, 189, 80, 255],
+        "192": [238, 189, 80, 255], "193": [239, 190, 81, 255], "194": [239, 191, 82, 255], "195": [239, 191, 82, 255],
+        "196": [239, 192, 83, 255], "197": [240, 193, 84, 255], "198": [240, 193, 84, 255], "199": [240, 194, 85, 255],
+        "200": [241, 194, 85, 255], "201": [241, 195, 86, 255], "202": [241, 196, 87, 255], "203": [242, 196, 87, 255],
+        "204": [242, 197, 88, 255], "205": [242, 197, 89, 255], "206": [242, 198, 89, 255], "207": [242, 198, 90, 255],
+        "208": [243, 199, 90, 255], "209": [243, 199, 91, 255], "210": [243, 199, 91, 255], "211": [243, 200, 92, 255],
+        "212": [243, 200, 92, 255], "213": [243, 201, 93, 255], "214": [244, 201, 93, 255], "215": [244, 201, 94, 255],
+        "216": [244, 202, 95, 255], "217": [244, 202, 95, 255], "218": [244, 202, 96, 255], "219": [244, 203, 96, 255],
+        "220": [245, 203, 97, 255], "221": [245, 204, 97, 255], "222": [245, 204, 98, 255], "223": [245, 204, 98, 255],
+        "224": [245, 205, 99, 255], "225": [245, 205, 100, 255], "226": [245, 206, 100, 255], "227": [246, 206, 101, 255],
+        "228": [246, 206, 101, 255], "229": [246, 207, 102, 255], "230": [246, 207, 102, 255], "231": [246, 207, 102, 255],
+        "232": [246, 207, 102, 255], "233": [246, 207, 103, 255], "234": [246, 207, 103, 255], "235": [246, 207, 103, 255],
+        "236": [246, 208, 103, 255], "237": [246, 208, 103, 255], "238": [246, 208, 103, 255], "239": [246, 208, 103, 255],
+        "240": [246, 208, 104, 255], "241": [246, 208, 104, 255], "242": [246, 208, 104, 255], "243": [247, 208, 104, 255],
+        "244": [247, 208, 104, 255], "245": [247, 208, 104, 255], "246": [247, 208, 105, 255], "247": [247, 208, 105, 255],
+        "248": [247, 208, 105, 255], "249": [247, 209, 105, 255], "250": [247, 209, 105, 255], "251": [247, 209, 105, 255],
+        "252": [247, 209, 106, 255], "253": [247, 209, 106, 255], "254": [247, 209, 106, 255], "255": [247, 209, 106, 255]
+      },
+      "nodata": "nan"
+    }
+  },
+  "assets": {
+    "zarr": {
+      "href": "https://data.source.coop/mindearth/supr-ntl/supr-ntl-world.zarr",
+      "alternate": {
+        "s3": {
+          "href": "s3://eu-central-1.opendata.source.coop/mindearth/supr-ntl/supr-ntl-world.zarr",
+          "title": "Anonymous S3 access (region eu-central-1, unsigned requests)"
+        }
+      },
+      "type": "application/vnd+zarr; version=3",
+      "title": "SupR-NTL GeoZarr (Zarr v3, sharded, multiscale)",
+      "description": "Multiscale GeoZarr pyramid with consolidated metadata. Group '0' is native resolution (variable 'me-DNB', shape time × 116449 × 291679, inner chunks 1×512×512, shards 1×8192×8192, blosc zstd); groups '1'–'7' are 'max'-aggregated 2× overviews for browsing only.",
+      "roles": ["data"],
+      "data_type": "float32",
+      "nodata": "nan",
+      "unit": "nW cm-2 sr-1",
+      "proj:code": "EPSG:4326",
+      "proj:shape": [116449, 291679],
+      "proj:transform": [0.0012342, 0.0, -179.99, 0.0, -0.0012342, 83.9313558]
+    },
+    "readme": {
+      "href": "https://data.source.coop/mindearth/supr-ntl/README.md",
+      "type": "text/markdown",
+      "title": "Dataset documentation",
+      "roles": ["metadata"]
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "MindEarth Open Data"
+    },
+    {
+      "rel": "parent",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "MindEarth Open Data"
+    },
+    {
+      "rel": "license",
+      "href": "https://creativecommons.org/licenses/by/4.0/",
+      "type": "text/html",
+      "title": "Creative Commons Attribution 4.0 International"
+    },
+    {
+      "rel": "cite-as",
+      "href": "https://doi.org/10.5281/zenodo.24776933",
+      "type": "text/html",
+      "title": "Dataset DOI (Zenodo)"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/mindearth/supr-ntl",
+      "type": "text/html",
+      "title": "Dataset page on Source Cooperative"
+    },
+    {
+      "rel": "describedby",
+      "href": "https://data.source.coop/mindearth/supr-ntl/README.md",
+      "type": "text/markdown",
+      "title": "Dataset README"
+    },
+    {
+      "rel": "preview",
+      "href": "https://mindearth.github.io/zarr-viewer/?url=https%3A%2F%2Fdata.source.coop%2Fmindearth%2Fsupr-ntl%2Fsupr-ntl-world.zarr&colormap=amber&rescale=0,200&fade=0.15&basemap=dark",
+      "type": "text/html",
+      "title": "Preview in the MindEarth Zarr viewer"
+    },
+    {
+      "rel": "via",
+      "href": "https://blackmarble.gsfc.nasa.gov/",
+      "type": "text/html",
+      "title": "NASA Black Marble (input VIIRS night-time lights)"
+    }
+  ]
+}
