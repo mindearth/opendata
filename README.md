@@ -32,8 +32,9 @@ tile or per date.
 
 ### Browse
 
-Open the catalog in [STAC Browser](https://radiantearth.github.io/stac-browser/)
-by pasting the raw URL of `catalog.json`.
+Open the catalog (`catalog.json` on `main`) in STAC Browser:
+
+<https://browser.moregeo.it/external/raw.githubusercontent.com/mindearth/opendata/main/catalog.json>
 
 ### Python
 
